@@ -3,11 +3,11 @@
 // pantalla completa para el proyector y versión imprimible.
 // Lo usan el admin (pestaña Entregas) y los jurados.
 // =========================================================
-import { ENTREGABLES, resumenMatriz, nivel, NIVELES } from "./entregables.js?v=202611271646";
-import { $, $$, esc, I, IMG } from "./ui.js?v=202611271646";
-import { porId } from "./concursos.js?v=202611271646";
-import { resultados } from "./calculo.js?v=202611271646";
-import { formaDe } from "./formas.js?v=202611271646";
+import { ENTREGABLES, resumenMatriz, nivel, NIVELES } from "./entregables.js?v=202611281740";
+import { $, $$, esc, I, IMG } from "./ui.js?v=202611281740";
+import { porId } from "./concursos.js?v=202611281740";
+import { resultados } from "./calculo.js?v=202611281740";
+import { formaDe } from "./formas.js?v=202611281740";
 
 const hora = (ts) => (ts ? new Date(ts).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" }) : "");
 export const tieneDatos = (e) => Object.keys(e?.datos || {}).length > 0;

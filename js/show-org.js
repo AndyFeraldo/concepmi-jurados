@@ -4,9 +4,9 @@
 //   · sortearOrg: elige al azar N personas (pueden repetir premios distintos, nunca el mismo premio).
 //   · elegirOrg: el admin marca a quién darle el premio (ventana con buscador).
 // Ambas guardan con jur_show_asignar_org (modo «sorteo» o «elegido»).
-import { api } from "./api.js?v=202611271646";
-import { $, $$, esc, I, aviso, modal, lanzarConfeti } from "./ui.js?v=202611271646";
-import { AREAS_ORG } from "./certificados.js?v=202611271646";
+import { api } from "./api.js?v=202611281740";
+import { $, $$, esc, I, aviso, modal, lanzarConfeti } from "./ui.js?v=202611281740";
+import { AREAS_ORG } from "./certificados.js?v=202611281740";
 
 const CERT = "concepmi-certificados-v2";
 const limpio = (s) => String(s || "").trim().replace(/\s+/g, " ");

@@ -1,31 +1,31 @@
 // =========================================================
 // Panel de ADMINISTRADOR
 // =========================================================
-import { api, ES_DEMO } from "./api.js?v=202611271646";
-import { SEGUNDOS_REFRESCO } from "./config.js?v=202611271646";
-import { CONCURSOS, porId, SANCIONES } from "./concursos.js?v=202611271646";
-import { resultados, copaGeneral, maxCopaTotal, textoGymkana } from "./calculo.js?v=202611271646";
-import { exportarExcel } from "./excel.js?v=202611271646";
-import { CHARLAS, PUNTOS_CHARLA, PUNTOS_PODIO } from "./charlas.js?v=202611271646";
-import { crearLogistica } from "./admin-logistica.js?v=202611271646";
-import { crearEntregas } from "./admin-entregas.js?v=202611271646";
-import { crearPonentes, proyectarCharlas } from "./admin-ponentes.js?v=202611271646";
-import { crearInauguracion } from "./inauguracion.js?v=202611271646";
-import { crearMiAcceso } from "./mi-acceso.js?v=202611271646";
-import { crearCasos } from "./casos.js?v=202611271646";
-import { crearShow } from "./show.js?v=202611271646";
-import { crearBarras } from "./barras.js?v=202611271646";
-import { crearCierre } from "./ceremonia-cierre.js?v=202611271646";
-import { crearDiaD, crearGuia } from "./diad.js?v=202611271646";
-import { crearCertificados } from "./certificados.js?v=202611271646";
-import { crearCharlas } from "./admin-charlas.js?v=202611271646";
-import { TALLERES, tallerPorId, PUNTOS_TALLER, HORA_TALLERES, maxCopaTalleres, delegacionesGanadoras } from "./talleres.js?v=202611271646";
-import { $, $$, esc, fmt, avatar, hace, mmss, I, IMG, aviso, modal, confirmar, lanzarConfeti } from "./ui.js?v=202611271646";
-import { puede, soloVer } from "./permisos.js?v=202611271646";
-import { ENTREGABLES } from "./entregables.js?v=202611271646";
-import { enlaceLinkedin } from "./colegas.js?v=202611271646";
-import { proyectarTalleres, archivosTaller, chipsTaller } from "./talleres-pres.js?v=202611271646";
-import { salir } from "./app.js?v=202611271646";
+import { api, ES_DEMO } from "./api.js?v=202611281740";
+import { SEGUNDOS_REFRESCO } from "./config.js?v=202611281740";
+import { CONCURSOS, porId, SANCIONES } from "./concursos.js?v=202611281740";
+import { resultados, copaGeneral, maxCopaTotal, textoGymkana } from "./calculo.js?v=202611281740";
+import { exportarExcel } from "./excel.js?v=202611281740";
+import { CHARLAS, PUNTOS_CHARLA, PUNTOS_PODIO } from "./charlas.js?v=202611281740";
+import { crearLogistica } from "./admin-logistica.js?v=202611281740";
+import { crearEntregas } from "./admin-entregas.js?v=202611281740";
+import { crearPonentes, proyectarCharlas } from "./admin-ponentes.js?v=202611281740";
+import { crearInauguracion } from "./inauguracion.js?v=202611281740";
+import { crearMiAcceso } from "./mi-acceso.js?v=202611281740";
+import { crearCasos } from "./casos.js?v=202611281740";
+import { crearShow } from "./show.js?v=202611281740";
+import { crearBarras } from "./barras.js?v=202611281740";
+import { crearCierre } from "./ceremonia-cierre.js?v=202611281740";
+import { crearDiaD, crearGuia } from "./diad.js?v=202611281740";
+import { crearCertificados } from "./certificados.js?v=202611281740";
+import { crearCharlas } from "./admin-charlas.js?v=202611281740";
+import { TALLERES, tallerPorId, PUNTOS_TALLER, HORA_TALLERES, maxCopaTalleres, delegacionesGanadoras } from "./talleres.js?v=202611281740";
+import { $, $$, esc, fmt, avatar, hace, mmss, I, IMG, aviso, modal, confirmar, lanzarConfeti } from "./ui.js?v=202611281740";
+import { puede, soloVer } from "./permisos.js?v=202611281740";
+import { ENTREGABLES } from "./entregables.js?v=202611281740";
+import { enlaceLinkedin } from "./colegas.js?v=202611281740";
+import { proyectarTalleres, archivosTaller, chipsTaller } from "./talleres-pres.js?v=202611281740";
+import { salir } from "./app.js?v=202611281740";
 
 const PESTANAS = [
   { id: "inicio", txt: "Mi acceso", icono: "escudo", soloAcceso: true },
@@ -115,7 +115,7 @@ export async function vistaAdmin(app, codigo, acceso = null, { abrirProyeccion =
     ${ES_DEMO ? `<span class="demo-banda">VISTA PREVIA · nada de aquí se guarda en la nube</span>` : ""}`;
     $$("[data-p]", app).forEach((b) => (b.onclick = () => { pestana = b.dataset.p; $$("[data-p]", app).forEach((x) => x.setAttribute("aria-selected", String(x === b))); pintar(); if (VIVAS_AL_ENTRAR.includes(pestana)) recargar(); }));
     $("[data-salir]", app).onclick = () => { clearInterval(temporizador); soloVer(null); salir(); };
-    if ($("[data-excel]", app)) $("[data-excel]", app).onclick = () => { try { exportarExcel(data); aviso("Excel generado"); } catch (e) { aviso(e.message, "error"); } };
+    if ($("[data-excel]", app)) $("[data-excel]", app).onclick = async (e) => { const b = e.currentTarget; b.disabled = true; aviso("Preparando el Excel decorado…"); try { await exportarExcel(data); aviso("Excel generado", "ok"); } catch (ex) { aviso(ex.message, "error"); } finally { b.disabled = false; } };
     if ($("[data-clave]", app)) $("[data-clave]", app).onclick = cambiarClave;
     if ($("[data-proy]", app)) $("[data-proy]", app).onclick = () => { clearInterval(temporizador); abrirProyeccion(); };
     pintar();
@@ -728,9 +728,9 @@ export async function vistaAdmin(app, codigo, acceso = null, { abrirProyeccion =
       </div></div>
       ${data.delegaciones.length ? `<p class="ayuda" style="margin-top:12px">La <b>ceremonia de premiación</b> se abre en pantalla completa: cuenta regresiva, tabla del último al 4.º puesto y el TOP 3 con redoble y Wolfitos de bronce, plata y oro. Avanza con <b>Espacio</b> o en modo <b>Automático</b>. El Excel también trae los puntajes: no lo abras mientras compartes pantalla.</p>` : ""}`;
     $$("[data-ver-copa]", v).forEach((b) => (b.onclick = () => { copaVisible = !copaVisible; copa(v); }));
-    $("[data-borrar-copa]", v)?.addEventListener("click", async () => { const { abrirBorrarResultados } = await import("./copa-borrar.js?v=202611271646"); abrirBorrarResultados({ codigo, data, recargar }); });
-    $("[data-excel2]", v)?.addEventListener("click", () => { try { exportarExcel(data); aviso("Excel generado"); } catch (e) { aviso(e.message, "error"); } });
-    $("[data-premiacion]", v)?.addEventListener("click", async () => { const { abrirPremiacion } = await import("./premiacion.js?v=202611271646"); abrirPremiacion(copaGeneral(data)); });
+    $("[data-borrar-copa]", v)?.addEventListener("click", async () => { const { abrirBorrarResultados } = await import("./copa-borrar.js?v=202611281740"); abrirBorrarResultados({ codigo, data, recargar }); });
+    $("[data-excel2]", v)?.addEventListener("click", async (e) => { const b = e.currentTarget; b.disabled = true; aviso("Preparando el Excel decorado…"); try { await exportarExcel(data); aviso("Excel generado", "ok"); } catch (ex) { aviso(ex.message, "error"); } finally { b.disabled = false; } });
+    $("[data-premiacion]", v)?.addEventListener("click", async () => { const { abrirPremiacion } = await import("./premiacion.js?v=202611281740"); abrirPremiacion(copaGeneral(data)); });
   }
 
   // ---------------- Jurados ----------------
